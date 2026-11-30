@@ -10,21 +10,34 @@
 START get_item
 
     # TODO 1: Identify the information the get-item process needs.
-    # Consider the current room, item in that room, and player's inventory.
+    SET current_room TO player's current room in Aegis Tower
+    SET room_item TO item located in rooms[current_room] (if any)
+    SET inventory TO player's current list of collected hero gear
 
     # TODO 2: Prompt for and receive the player's get-item command.
+    OUTPUT "Enter your command (e.g., 'get Vibranium Shield'): "
+    INPUT player_command
+    EXTRACT requested_item FROM player_command
+
 
     # TODO 3: Validate whether the requested item is available in the current
     # room. Show the decision clearly.
+IF room_item EXISTS AND requested_item EQUALS room_item AND room_item IS NOT IN inventory
 
     # TODO 4: Describe what happens when the item request is valid.
     # Include the inventory update and player output.
-
+ ADD room_item TO inventory
+        REMOVE room_item FROM rooms[current_room]
+        OUTPUT "You collected the " + room_item + " and added it to your gear!"
     # TODO 5: Describe what happens when the item request is invalid.
     # Include the output the player should receive.
+        OUTPUT "You cannot get that item here."
+    END IF
 
     # TODO 6: Show how the process returns to or continues the larger gameplay
     # loop after the command is handled.
+    OUTPUT "Updated Inventory: " + inventory
+    RETURN inventory TO main gameplay loop
 
 END get_item
 
