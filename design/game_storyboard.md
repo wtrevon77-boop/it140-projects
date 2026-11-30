@@ -7,25 +7,23 @@
 
 **Theme:**
 
-TODO: Name and briefly describe your game's theme.
+The theme of my game is a superhero action-adventure set inside Aegis Tower, a high-tech hero headquarters inspired by the Marvel universe.
 
 **Storyline:**
 
-TODO: In one short paragraph, explain the setting, the player's goal, the items
-the player must gather, and the threat created by the villain.
-
+A rogue cybernetic warlord, Doctor Malice, has infiltrated the tower, locked down the building's defense grid, and rigged the rooftop reactor to overload. Playing as an up-and-coming hero, you must infiltrate the tower from the ground lobby, navigate eight connected floors and wings, and collect six specialized pieces of hero tech and gear before confronting Doctor Malice on the Command Deck. If you enter the Command Deck before assembling all six items, Doctor Malice’s energy shields will overwhelm you.
 ## Rooms
 
 Project One requires a minimum of eight rooms.
 
-1. TODO: Start room
-2. TODO: Room
-3. TODO: Room
-4. TODO: Room
-5. TODO: Room
-6. TODO: Room
-7. TODO: Room
-8. TODO: Villain room
+1. TODO: Main Lobby
+2. TODO: Tech Lab
+3. TODO: Armory Vault
+4. TODO: Med Bay
+5. TODO: Training Danger Room
+6. TODO: Intel Room
+7. TODO: Reactor Core
+8. TODO: Command Deck
 
 Add more rooms if your design needs them.
 
@@ -34,20 +32,19 @@ Add more rooms if your design needs them.
 With the minimum eight-room design, Project One requires at least six items.
 Every room except the start room and villain room must contain one item.
 
-1. TODO: Item
-2. TODO: Item
-3. TODO: Item
-4. TODO: Item
-5. TODO: Item
-6. TODO: Item
+1. TODO: Vibranium Shield
+2. TODO: Web-Shooters
+3. TODO: Arc Gauntlet
+4. TODO: Nano-Suit
+5. TODO: EMP Grenade
+6. TODO: Tactical Visor
 
 If you add rooms beyond the minimum, add an item for every additional room
 except the start room and villain room.
 
 ## Villain
 
-TODO: Identify and briefly describe the villain.
-
+Doctor Malice: Doctor doom meets Ironman instead of having any magical elements to him he is all super scientist 
 ## Storyboard and Map Check
 
 Before submitting, compare this storyboard with `game_map.drawio`.
