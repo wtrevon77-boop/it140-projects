@@ -8,18 +8,46 @@
 # keywords such as INPUT, OUTPUT, IF, ELSE, WHILE, SET, or similar terms.
 
 # TODO 1: Identify the information the movement process needs.
-# Consider the player's current room and movement command.
+SET rooms TO map of Aegis Tower rooms and their valid directional connections (North, South, East, West)
+SET current_room TO "Main Lobby"
+SET inventory TO empty list
+SET total_items_needed TO 6
+SET game_over TO FALSE
 
 # TODO 2: Prompt for and receive the player's movement command.
+ OUTPUT "Enter your move (go North, go South, go East, go West, or exit): "
+    INPUT player_command
 
+    IF player_command IS "exit"
+        SET game_over TO TRUE
+        OUTPUT "Mission aborted. Thanks for playing!"
+    ELSE
+        EXTRACT direction FROM player_command (North, South, East, or West)
 # TODO 3: Validate whether the requested movement is possible from the
 # current room. Show the decision clearly.
-
+ IF direction IS A VALID DIRECTION (North, South, East, or West)
+            IF direction EXISTS IN rooms[current_room]
 # TODO 4: Describe what happens when the movement command is valid.
-# Include the room update and player output.
-
+SET current_room TO rooms[current_room][direction]
+                OUTPUT "You move " + direction + " into the " + current_room + "."
+IF current_room IS "Command Deck"
+                IF LENGTH OF inventory EQUALS 6
+                    OUTPUT "You collected all 6 items and defeated Doctor Malice! You win!"
+                ELSE
+                    OUTPUT "Doctor Malice defeated you before you collected all 6 items! Game Over!"
+                END IF
+                SET game_over TO TRUE
+            END IF
 # TODO 5: Describe what happens when the movement command is invalid.
-# Include the output the player should receive.
+            # TODO 5: Describe what happens when the movement command is invalid.
+            # Include the output the player should receive.
+            OUTPUT "Invalid move. You cannot go that way."
+        END IF
+    END IF
+END WHILE
 
 # TODO 6: Show how movement fits into repeated gameplay.
 # The final game continues accepting commands until a required ending occurs.
+WHILE game_over IS FALSE
+    OUTPUT "Current Location: " + current_room
+    OUTPUT "Inventory: " + inventory
